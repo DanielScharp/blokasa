@@ -17,6 +17,8 @@ export function Layout({ children }: { children: ReactNode }) {
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <Meta />
         <Links />
+        {/* Central de métricas (cliques, rolagem e gravação de sessão): danielscharp.com.br/painel */}
+        <script src="https://danielscharp.com.br/t.js" async />
       </head>
       <body>
         {children}

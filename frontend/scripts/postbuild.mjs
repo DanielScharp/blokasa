@@ -26,15 +26,17 @@ async function htmlFiles(dir) {
 }
 
 // Os scripts inline são os dados de hidratação do React Router; cada um é liberado pelo seu hash.
+// danielscharp.com.br é a central de métricas: carrega t.js/t-rec.js e recebe os eventos.
+const ANALYTICS = 'https://danielscharp.com.br'
 // `frame-ancestors` e `upgrade-insecure-requests` não funcionam via <meta>: vão nos headers do host (public/_headers).
 const csp = (hashes) =>
   [
     "default-src 'self'",
-    `script-src 'self' ${hashes.map((h) => `'sha256-${h}'`).join(' ')}`,
+    `script-src 'self' ${ANALYTICS} ${hashes.map((h) => `'sha256-${h}'`).join(' ')}`,
     "style-src 'self'",
     "img-src 'self' data:",
     "font-src 'self'",
-    "connect-src 'self'",
+    `connect-src 'self' ${ANALYTICS}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
